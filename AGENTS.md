@@ -1,74 +1,40 @@
-# RTR - Business Operations Platform
+# Mess Hisab Daily 2026-27
 
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+
-- PostgreSQL database
+- Node.js 20.9+
+- No database, no `.env` file
 
 ### Setup
 
-1. Configure database in `.env`:
-   ```
-   DATABASE_URL="postgresql://postgres:postgres@localhost:5432/rtr_app?schema=public"
-   JWT_SECRET="your-secret-key"
-   ```
+1. Install dependencies: `npm ci`
+2. Build: `npm run build`
+3. Start production server: `npm run start`
+4. Open http://localhost:3000
 
-2. Install dependencies:
-   ```
-   npm install
-   ```
-
-3. Push schema to database:
-   ```
-   npm run db:push
-   ```
-
-4. Seed initial data:
-   ```
-   npm run db:seed
-   ```
-
-5. Run development server:
-   ```
-   npm run dev
-   ```
-
-### Default Users (after seeding)
-| Email | Password | Role |
-|-------|----------|------|
-| admin@rtr.com | admin123 | ADMIN |
-| manager@rtr.com | admin123 | MANAGER |
-| operator@rtr.com | admin123 | OPERATOR |
-| viewer@rtr.com | admin123 | VIEWER |
+For development: `npm run dev`
 
 ### Available Scripts
 - `npm run dev` - Start development server
 - `npm run build` - Production build
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
-- `npm run db:push` - Push Prisma schema to database
-- `npm run db:migrate` - Run Prisma migrations
-- `npm run db:seed` - Seed database
-- `npm run db:studio` - Open Prisma Studio
 
 ## Architecture
 
-### Frontend (Next.js 16 App Router)
-- Pages: Login, Dashboard, Work Orders, Purchase Orders, Letters, Reports, Profile, Admin, Audit Logs
-- UI: Tailwind CSS v4, lucide-react icons
-- State: React Context (AuthContext)
+- Next.js 16 App Router, React 19, Tailwind CSS v4, lucide-react icons, recharts charts
+- Excel export with exceljs
+- State is a single JSON file at `data/mess-hisab.json` (gitignored)
+- `src/app/api/state/route.ts`: GET/PUT app state
+- `src/app/api/export/route.ts`: builds the Excel workbook
+- `src/lib/calc.ts`: year/month calculation chain
+- `src/lib/seed.ts`: demo data
+- `src/components/`: AppShell, Dashboard, Haazri, Summary, People, Settings
 
-### Backend (Next.js API Routes)
-- Auth: JWT with httpOnly cookies
-- Database: Prisma ORM with PostgreSQL
-- Audit: Automatic logging for all CRUD operations
-
-### Key Modules
-- **Work Orders**: Create, edit, submit, approve, complete with line items and auto-calculations
-- **Purchase Orders**: Vendor management, line items, approval workflow
-- **Letters**: Document creation with WYSIWYG-like editing
-- **Dashboard**: KPI cards, charts, recent activity, quick actions
-- **Reports**: CSV export for all document types
-- **Admin**: User management with role-based access
-- **Audit Logs**: Comprehensive activity tracking
+## Key Modules
+- **Dashboard**: month hero, thali trend, type split, year flow
+- **Daily Haazri**: day-wise thali grid with keyboard navigation
+- **Monthly Hisab**: rates, company payment, cook/ration, ledger, 13-month table
+- **Khane Wale**: person list (Company, Bahar, Sir Extra)
+- **Setting**: rates, opening cash, formula guide, Excel/JSON export, import, reset, demo load

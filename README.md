@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mess Hisab Daily 2026-27
 
-## Getting Started
+Daily mess (thali) accounting app for Om Infra Banetha. It tracks daily haazri, monthly bills, company dues, cash in hand and cook balance for December 2026 to December 2027.
 
-First, run the development server:
+## What You Need
+
+- Node.js 20.9 or newer
+- npm 10 or newer
+
+No database and no `.env` file are needed. Data is saved in a JSON file on the server.
+
+## Fresh Install
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+For development with hot reload:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm ci
+npm run dev
+```
 
-## Learn More
+## Data
 
-To learn more about Next.js, take a look at the following resources:
+- The app saves all data to `data/mess-hisab.json`. The folder is created on first run.
+- On first run the app loads sample (demo) data.
+- To start with real data, open **Setting** and use the reset button, or edit the data in the app. Sample data can be loaded again from **Setting → Demo load karein**.
+- Back up your data from **Setting → JSON download**, and restore it with **JSON import**.
+- `data/` is in `.gitignore`. Do not commit live mess data to Git.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Main Screens
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Dashboard**: month overview, thali trend, cash and dues.
+- **Daily Haazri**: day-wise thali entry for each person.
+- **Monthly Hisab**: rates, company payment, cook and ration figures, bill ledger.
+- **Khane Wale**: add, edit and remove people (Company, Bahar, Sir Extra).
+- **Setting**: company rate, opening cash, formulas, Excel/JSON export, import, reset and demo load.
 
-## Deploy on Vercel
+## Excel Export
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open `/api/export` or click **Excel** in the top bar. The workbook has a Summary sheet, a Setting sheet, a Log sheet and one sheet per month.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Checks
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
